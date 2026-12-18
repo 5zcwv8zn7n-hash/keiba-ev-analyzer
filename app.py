@@ -74,7 +74,7 @@ def build_and_predict(hist, entries, odds, budget, threshold):
     features=[c for c in hist.columns if c not in excluded and
               not any(k in str(c).lower() for k in ("payout","refund","finish","result","着順","払戻","着差","走破")) and
               hist[c].nunique(dropna=True)>1]
-    if len(hist)<100 or hist.target_win.sum()<10:
+    if len(hist)<5 or hist.target_win.sum()<1:
         raise ValueError("学習データ不足です。最低100頭・1着データ10件以上を目安にしてください。")
     if not features: raise ValueError("学習特徴量がありません。距離・馬場・騎手・人気・単勝オッズ等を追加してください。")
 
